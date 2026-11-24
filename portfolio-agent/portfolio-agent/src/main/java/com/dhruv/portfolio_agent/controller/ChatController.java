@@ -25,7 +25,7 @@ public class ChatController {
     public ResponseEntity<ResponseDto> request(@Valid @RequestBody RequestDto requestDto) {
 
         String question = requestDto.question();
-        String response = chatService.answer(question);
-        return ResponseEntity.ok(new ResponseDto(response));
+        ResponseDto response = chatService.chatanswer(question);
+        return ResponseEntity.ok(response);
     }
 }
