@@ -36,4 +36,4 @@ Docker, Redis caching, Swagger/OpenAPI, and DSA topics such as trees, hashing an
 ## Links
 Email: [ymulayamyadav99@gmail.com]
 GitHub: github.com/Dhruvyadav27
-LinkedIn: [link]
+LinkedIn: [https://www.linkedin.com/in/dhruv-yadav-java/]

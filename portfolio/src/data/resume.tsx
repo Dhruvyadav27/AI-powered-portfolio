@@ -44,7 +44,7 @@ export const DATA = {
       title: "SIH Internal Hackathon",
       tag: "1st Prize",
       logoUrl: "/sih-logo.jpg",
-      certificateUrl: "",
+      certificateUrl: "/certificates/sih-2026-first-prize.jpeg",
       description:
         "Won **first prize** at the college-level Smart India Hackathon internal round with [BIS Smart Assistant](/#projects), a team project.",
     },
@@ -52,16 +52,21 @@ export const DATA = {
       title: "Hackathons",
       tag: "5+ participated",
       logoUrl: "/beyond-code/hackathons.svg",
-      certificateUrl: "",
       description:
         "Participated in **5+ hackathons**, building projects in teams under time pressure, including:",
-      chips: ["SIH 2025", "SIH 2026", "IIIT Sri City", "Faraway", "CodeManthan"],
+      chips: [
+        { label: "SIH 2026", href: "/certificates/sih-2026-first-prize.jpeg" },
+        { label: "Faraway", href: "/certificates/far-away-hackathon.jpg" },
+        { label: "SIH 2025" },
+        { label: "IIIT Sri City" },
+        { label: "CodeManthan", href: "/certificates/code-aagman-participation.jpeg" },
+      ],
     },
     {
       title: "Speech Competition",
       tag: "Winner",
       logoUrl: "/uit-rgpv-logo.jpg",
-      certificateUrl: "",
+      certificateUrl: "/certificates/speech-competition-winner.jpeg",
       description: "Won a **college-level speech competition**.",
     },
     {
@@ -83,19 +88,19 @@ export const DATA = {
     {
       title: "Object-Oriented Programming in Java",
       issuer: "Scaler School of Technology",
-      href: "https://www.scaler.com/school-of-technology/",
+      href: "/certificates/object-oriented-programming-java.png",
       logoUrl: "/scaler-logo.png",
     },
     {
       title: "Java",
       issuer: "Scaler School of Technology",
-      href: "https://www.scaler.com/school-of-technology/",
+      href: "/certificates/java-fundamentals.png",
       logoUrl: "/scaler-logo.png",
     },
     {
       title: "Spring Boot Backend",
       issuer: "Hyperskill",
-      href: "https://hyperskill.org",
+      href: "https://hyperskill.org/my-learning/634241032?preview=true",
       status: "In progress",
       logoUrl: "/hyperskill-logo.png",
     },

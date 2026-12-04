@@ -59,13 +59,26 @@ export default function BeyondCodeSection() {
                     )}
                     {"chips" in item && item.chips && (
                       <div className="mt-1 flex flex-wrap gap-2">
-                        {item.chips.map((c: string) => {
-                          return (
-                            <span
-                              key={c}
-                              className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-7 px-3 flex items-center text-xs font-medium"
+                        {item.chips.map((chip: string | { label: string; href?: string }) => {
+                          const label = typeof chip === "string" ? chip : chip.label;
+                          const href = typeof chip === "string" ? undefined : chip.href;
+                          const className =
+                            "border bg-background border-border ring-2 ring-border/20 rounded-xl h-7 px-3 flex items-center text-xs font-medium";
+
+                          return href ? (
+                            <a
+                              key={label}
+                              href={href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={`${className} text-primary hover:border-primary/50`}
                             >
-                              {c}
+                              {label}
+                              <ArrowUpRight className="ml-1 size-3" />
+                            </a>
+                          ) : (
+                            <span key={label} className={className}>
+                              {label}
                             </span>
                           );
                         })}

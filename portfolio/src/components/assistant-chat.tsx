@@ -15,10 +15,10 @@ function getReply(result: unknown): string | null {
   if (
     typeof result === "object" &&
     result !== null &&
-    "reply" in result &&
-    typeof result.reply === "string"
+    "answer" in result &&
+    typeof result.answer === "string"
   ) {
-    return result.reply;
+    return result.answer;
   }
   return null;
 }
@@ -54,11 +54,14 @@ export default function AssistantChat() {
     setIsSending(true);
 
     try {
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message, history }),
-      });
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/request`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: message }),
+        },
+      );
       const result: unknown = await response.json();
 
       if (!response.ok) {
@@ -157,7 +160,7 @@ export default function AssistantChat() {
             value={input}
             onChange={(event) => setInput(event.target.value)}
             placeholder="Ask me anything about the portfolio…"
-            maxLength={4000}
+            maxLength={500}
             disabled={isSending}
             className="min-w-0 flex-1 bg-transparent px-2 py-2 text-sm outline-none placeholder:text-muted-foreground disabled:opacity-60"
           />
